@@ -44,7 +44,7 @@ On Windows, use `.venv\Scripts\activate` instead of the `source` command. The de
 
 The launcher opens `http://127.0.0.1:5054`, reuses this checkout's existing server or chooses a nearby free port. Keep its terminal open. Use `python launcher.py --no-browser` if you prefer to open the printed URL yourself.
 
-Dependencies need an initial download. Studio dataset import uses GPT-2 for token counts even when training with a compact vocabulary. The first use of the GPT-2 tokenizer also downloads its vocabulary assets through `tiktoken`; subsequent use is cached. All training and generation compute runs locally. Fonts are bundled.
+Dependencies need an initial download. After installation you can import text, train from scratch with **Training settings → Vocabulary → Compact** and generate from that model offline. The default Original (GPT-2) vocabulary requires a one-time download through `tiktoken` unless already cached. All training and generation compute runs locally. Fonts are bundled.
 
 ### Try the optional demo
 
