@@ -12,7 +12,13 @@ class Codec:
             self.eos = self.engine.token_to_id('<|endoftext|>')
         else:
             import tiktoken
-            self.engine = tiktoken.get_encoding('gpt2')
+            try:
+                self.engine = tiktoken.get_encoding('gpt2')
+            except OSError as exc:
+                raise ValueError(
+                    'Could not load the GPT-2 vocabulary. Connect to the internet and retry '
+                    'to cache it, or train from scratch with Training settings → Vocabulary → Compact.'
+                ) from exc
             self.vocab_size,self.eos = self.engine.n_vocab,self.engine.eot_token
 
     def encode(self,text):

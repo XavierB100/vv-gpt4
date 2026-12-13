@@ -23,21 +23,20 @@ PRESETS = {'nano', 'micro', 'mini', 'tiny', 'small'}
 
 
 def tokenize(text):
-    import tiktoken
-    return tiktoken.get_encoding('gpt2').encode_ordinary(text)
+    return Codec().encode(text)
 
 
 def add_dataset(store, name, text, deduplicate=True):
     prepared, report = prepare(text, deduplicate)
-    encoded = tokenize(prepared)
-    if len(encoded) < 200:
-        raise ValueError('Add at least 200 tokens of varied text; useful training needs much more.')
+    if len(prepared) < 200:
+        raise ValueError('Add at least 200 prepared characters of varied text; useful training needs much more.')
     did = uid()
     (store.root/'datasets'/f'{did}.raw.txt').write_text(text,encoding='utf-8')
     (store.root/'datasets'/f'{did}.txt').write_text(prepared,encoding='utf-8')
     (store.root/'datasets'/f'{did}.json').write_text(json.dumps(report,indent=2))
-    store.execute('INSERT INTO datasets VALUES(?,?,?,?,?,?)',
-                  (did,name,len(encoded),len(prepared),fingerprint(prepared),time.time()))
+    # Leave tokens NULL: only training knows which vocabulary to count with.
+    store.execute('INSERT INTO datasets(id,name,chars,sha256,created) VALUES(?,?,?,?,?)',
+                  (did,name,len(prepared),fingerprint(prepared),time.time()))
     return did
 
 

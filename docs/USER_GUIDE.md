@@ -12,6 +12,8 @@ A fresh clone starts empty. Use Data → Use Shakespeare for the bundled public 
 
 Import UTF-8 text with a `.txt`, `.md` or `.log` extension (up to 16 MiB per request). Raw decoded text is retained separately from the prepared copy. Preparation keeps Unicode, punctuation, emoji and speaker labels. Common WhatsApp exports and multiline messages are recognized. Long exact duplicate paragraphs may be removed from plain-text prepared copies; this is not semantic deduplication.
 
+Import requires at least 200 prepared characters, not tokens. The studio checks each split against the selected vocabulary and context before training. For offline use, choose **Training settings → Vocabulary → Compact** when starting from scratch.
+
 Use material suitable for the behavior you want: simple stories for story continuation, dialogue for speaker-formatted continuations. A tiny or repetitive dataset can teach patterns while giving very poor generalization.
 
 ## Training settings
@@ -64,7 +66,7 @@ Enable Compare another result and choose a second model for the same prompt, see
 | No models | Install the public demo or finish a training experiment. Original VV-GPT3 discovery is optional. |
 | Browser does not open | Open the URL printed by `launcher.py`; try `--no-browser`. |
 | Port already in use | The launcher checks up to 20 ports. `VVGPT_PORT=5070 python launcher.py` changes the starting point. |
-| Tokenizer download fails | The initial GPT-2 vocabulary cache needs internet access; retry once connectivity is available. Imports use this tokenizer for size checks even when later training uses compact BPE. |
+| Tokenizer download fails | Retry with internet access to cache the Original (GPT-2) vocabulary. A GPT-2 checkpoint needs that vocabulary even for generation. New Compact models do not. |
 | Model runs out of memory | Reduce batch/context/size for scratch runs. Continued models retain their context and size; reduce batch. |
 | Experiment is interrupted | Inspect `runtime/runs/<id>/worker.log`, then Resume if a latest checkpoint exists. |
 | Refresh-before-trying message | Server request tokens change on restart. Reload the page. |
