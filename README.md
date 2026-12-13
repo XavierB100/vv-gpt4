@@ -1,12 +1,14 @@
 # VV-GPT · A local language-model studio
 
-**Train a small Transformer, watch it learn, and test the weights you made.**
+[![Checks](https://github.com/XavierB100/vv-gpt4/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/XavierB100/vv-gpt4/actions/workflows/check.yml) · [MIT code](LICENSE) · [Contribute](CONTRIBUTING.md) · [Latest release](https://github.com/XavierB100/vv-gpt4/releases/latest)
 
-VV-GPT4 is Xavier Blake's continuation of [VV-GPT3](https://github.com/XavierB100/vv-gpt3): a local research workspace for building language models from scratch and improving existing checkpoints. PyTorch handles the models; a Flask app makes training, comparison and generation visible in a quiet, dark interface.
+**Train a small Transformer from scratch and find out what changes when you swap the decoder.**
+
+Run a matched CPU experiment from the terminal or use the local Flask studio to inspect loss curves, resume training and generate text with your own weights. Both use the same PyTorch training loop. No API key or cloud account is required.
+
+[Compare two models](docs/BENCHMARK.md) · [Watch a 24-second training run](https://github.com/XavierB100/vv-gpt4/releases/download/v4.4.0/vv-gpt4-walkthrough.mp4) · [Studio guide](docs/USER_GUIDE.md) · [Research results](docs/RESULTS.md)
 
 ![Training workspace showing the real recorded learning curve of the 3.44M-parameter story model](docs/studio-desktop.png)
-
-[Portfolio case study](docs/CASE_STUDY.md) · [Screenshot gallery](docs/GALLERY.md) · [Quick walkthrough](docs/USER_GUIDE.md) · [Results and limitations](docs/RESULTS.md) · [Download release](https://github.com/XavierB100/vv-gpt4/releases/tag/v4.3.0)
 
 ## What it does
 
@@ -29,8 +31,12 @@ cd vv-gpt4
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.lock
-python launcher.py
+python -m vvgpt.benchmark --output comparison.html
 ```
+
+Open **comparison.html** to inspect two learning curves, held-out scores and the full configuration. This first experiment uses the bundled Shakespeare text and works offline after installation. [See the example report and try your own text](docs/BENCHMARK.md).
+
+To keep checkpoints and generate text, start the studio separately with `python launcher.py`.
 
 For a CPU-only Linux install, install the smaller PyTorch build before the requirements: `python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu`.
 
@@ -38,7 +44,7 @@ On Windows, use `.venv\Scripts\activate` instead of the `source` command. The de
 
 The launcher opens `http://127.0.0.1:5054`, reuses this checkout's existing server or chooses a nearby free port. Keep its terminal open. Use `python launcher.py --no-browser` if you prefer to open the printed URL yourself.
 
-Dependencies need an initial download. The first use of the GPT-2 tokenizer also downloads its vocabulary assets through `tiktoken`; subsequent use is cached. All training and generation compute runs locally. Fonts are bundled.
+Dependencies need an initial download. Studio dataset import uses GPT-2 for token counts even when training with a compact vocabulary. The first use of the GPT-2 tokenizer also downloads its vocabulary assets through `tiktoken`; subsequent use is cached. All training and generation compute runs locally. Fonts are bundled.
 
 ### Try the optional demo
 
@@ -117,4 +123,8 @@ Browser checks use temporary storage and train real small test models without ne
 
 Created by **Xavier Blake**, evolving through homemade-gpt, vv-gpt-mac, vv-gpt2 and vv-gpt3. This version preserves the original learned weights and builds a new experimental workflow around them. The 2026 research, reliability and interface revision was developed with AI coding/research assistance; measurements and limitations are retained for inspection.
 
-No blanket redistribution license has been selected for the project code or demo weights. Public visibility is not an open-source license grant. Third-party materials retain their own terms; see [notices](THIRD_PARTY_NOTICES.md).
+## License and contributions
+
+Original project code is available under the [MIT license](LICENSE). Data, fonts, third-party components and optional model weights have separate terms. See [notices and upstream credits](THIRD_PARTY_NOTICES.md).
+
+[Contributing](CONTRIBUTING.md) · [Open issues](https://github.com/XavierB100/vv-gpt4/issues) · [Report a vulnerability privately](SECURITY.md)

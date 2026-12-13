@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.4.0 — Reproducible CPU comparisons · 13 December 2026
+
+- Train Classic and Revised from a fresh checkout using the same batches and held-out bytes. Export a standalone HTML report or JSON with fingerprints and evaluation history.
+- Run the benchmark offline after setup, with a local compact vocabulary and isolated temporary storage.
+- Add network-blocked integration coverage, report checks and dated browser test output outside tracked files.
+- Release original code under MIT, retain upstream notices and document contributions and private reporting. Optional weight terms remain unchanged.
+
 ## 4.3.0 — Portfolio milestone · 17 November 2026
 
 - Persistent Train, Generate, Models and Data destinations with a focused dark training surface, searchable libraries, keyboard chart inspection and responsive layouts.

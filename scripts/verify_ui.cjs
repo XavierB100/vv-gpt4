@@ -109,8 +109,9 @@ let browser,serverErrors='';server.stderr.on('data',x=>serverErrors+=x);
     }
   }
   assert.deepEqual(errors,[]);
-  const report={date:'2026-11-17',passed:true,checks:['original vocabulary default','bundled example without legacy files','dataset upload','real compact training','held-out score','chart hover and pace','own trained model generation comparison','sample and settings persistence','continued training with inherited settings','model-to-model comparison','four persistent destinations without mobile overflow','320-1440px responsive destinations','no browser errors']};
-  fs.writeFileSync(path.join(root,'docs/ui-verification.json'),JSON.stringify(report,null,2)+'\n');
+  const report={date:new Date().toISOString().slice(0,10),passed:true,checks:['original vocabulary default','bundled example without legacy files','dataset upload','real compact training','held-out score','chart hover and pace','own trained model generation comparison','sample and settings persistence','continued training with inherited settings','model-to-model comparison','four persistent destinations without mobile overflow','320-1440px responsive destinations','no browser errors']};
+  fs.mkdirSync(path.join(root,'artifacts'),{recursive:true});
+  fs.writeFileSync(path.join(root,'artifacts/ui-verification.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report));
 })().catch(error=>{console.error(error);console.error(serverErrors.slice(-2000));process.exitCode=1;}).finally(async()=>{
   if(browser)await browser.close();server.kill('SIGTERM');

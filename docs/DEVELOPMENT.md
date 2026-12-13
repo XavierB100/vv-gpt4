@@ -29,7 +29,7 @@ GitHub CI uses the Chrome executable already included in the Ubuntu 24.04 runner
 
 `scripts/verify_ui.cjs` starts a server at port 5064 with an empty temporary workspace and an absent legacy-model directory. It imports text, really trains a short compact model, generates from those weights, restores saved samples/settings, continues a copy of the model and compares the checkpoints. It checks chart inspection, persistent destinations and mobile overflow. It never needs private training data or original checkpoints. Do not run a second copy on the same port.
 
-On success the temporary workspace is removed; on failure it remains for inspection. The server is stopped at the end. If a training-time failure interrupts the test itself, inspect/stop any surviving worker before deleting its temporary files. `docs/ui-verification.json` is the latest recorded check, not a substitute for rerunning it after changes.
+On success the temporary workspace is removed; on failure it remains for inspection. The server is stopped at the end. If a training-time failure interrupts the test itself, inspect/stop any surviving worker before deleting its temporary files. Each run writes `artifacts/ui-verification.json`. The reviewed release snapshot is `docs/ui-verification.json`, not a substitute for rerunning it after changes.
 
 ## Screenshots
 
@@ -53,7 +53,7 @@ Run accelerator workloads serially. Research scripts are explicit command-line a
 | `compare_training.py`, `compare_generation.py` | Earlier original-runtime experiments; retained for provenance, not turnkey demo commands. |
 | `build_report.py` | Existing result JSON in docs; renders evidence without training/sampling. |
 
-The historical research drivers use this checkout's `runtime/` and exact historical IDs/manifests. `VVGPT_DATA` configures the application/installer; it does not automatically redirect every historical research script. Use a separate checkout and inspect script prerequisites before reproducing a study. Reproducing every historical result requires artifacts deliberately absent from GitHub.
+For a new checkout start with the [offline paired benchmark](BENCHMARK.md). The historical research drivers use this checkout's `runtime/` and exact historical IDs/manifests. `VVGPT_DATA` configures the application/installer; it does not automatically redirect every historical research script. Use a separate checkout and inspect script prerequisites before reproducing a study. Reproducing every historical result requires artifacts deliberately absent from GitHub.
 
 For the public story study, prepare data with `python scripts/prepare_stories.py`, then run `python scripts/train_stories.py`; the continuation is `python scripts/continue_stories.py`. Inspect each script and the protocol first. Downloads/compute occur only when explicitly run. A matching seed on a different device/version does not guarantee identical weights or timing.
 

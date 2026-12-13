@@ -7,3 +7,5 @@ runtime/
 local_config.json
 node_modules/
 artifacts/
+
+/comparison.html

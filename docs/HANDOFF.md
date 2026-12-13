@@ -1,5 +1,7 @@
 # Saved milestone and resume handoff
 
+> Historical snapshot. See the [changelog](../CHANGELOG.md) for subsequent work and current licensing.
+
 **Milestone:** v4.3.0 · **Date:** 17 November 2026 · **State:** portfolio release; feature/research work paused.
 
 The accepted interface has persistent Train / Generate / Models / Data destinations. Keep that design as the starting point. The project centers Xavier's own model architecture and trained weights. No additional Ollama/provider integration or broad redesign is needed for this milestone.

@@ -4,7 +4,9 @@
 
 VV-GPT4 continues Xavier Blake's [VV-GPT3](https://github.com/XavierB100/vv-gpt3), with earlier public lineage through homemade-gpt, vv-gpt-mac and vv-gpt2. The audited original source was commit `802d1a8`. The model implementation retains original-compatible structures alongside the revised decoder. Public repository history documents the development sequence.
 
-No blanket redistribution license has been selected for project code or the optional model weights. This repository's public availability is not a license grant. Do not infer that third-party data/font licenses apply to all code or checkpoints. Contact the repository owner about reuse. The code and research revision used AI assistance, as described in the case study.
+Xavier Blake's original project code is released under the [MIT license](LICENSE). This grant excludes datasets, model weights, fonts and third-party material. No blanket redistribution license is granted for optional weights. The code and research revision used AI assistance, as described in the case study.
+
+The classic Transformer implementation in `vvgpt/model.py` shares code and structure with Andrej Karpathy's [nanoGPT](https://github.com/karpathy/nanoGPT/blob/master/model.py). Retain the [upstream MIT copyright and permission notice](docs/licenses/nanoGPT-MIT.txt) with redistributed copies.
 
 ## Bundled Shakespeare example
 

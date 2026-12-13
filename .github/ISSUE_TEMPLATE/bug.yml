@@ -1,0 +1,25 @@
+name: Bug report
+description: Reproduce a failure in the studio or benchmark with public data.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Use the bundled example or synthetic text. Remove private paths and logs. Report vulnerabilities privately through the Security tab.
+  - type: input
+    id: environment
+    attributes:
+      label: Version, OS, CPU or GPU, Python and PyTorch
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What steps or command reproduce the problem?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+    validations:
+      required: true

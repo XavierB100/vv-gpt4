@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VV-GPT · Nano comparison</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;background:#10151b;color:#eff4f8;max-width:900px;margin:auto;padding:4vw}
+header,section{border-bottom:1px solid #39414c;padding:1.4rem 0}p,summary,small{color:#bbc6d2}h1,h2,p{margin:.35rem 0}
+h1{font-size:clamp(1.8rem,5vw,3rem);letter-spacing:-.045em}h2{font-size:1.15rem}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}article{padding:1rem;background:#1b232c;border-top:3px solid currentColor}
+b{font-size:clamp(1.65rem,5vw,2.6rem);font-variant-numeric:tabular-nums;display:block}
+svg{display:block;width:100%;margin:1rem 0}text{font:17px system-ui;fill:#bbc6d2}
+details{margin-top:1rem}summary{cursor:pointer}pre{overflow:auto;padding:1rem;background:#1b232c}
+table{width:100%;text-align:right;font-variant-numeric:tabular-nums}th:first-child{text-align:left}
+td,th{border-bottom:1px solid #39414c;padding:.35rem}code{overflow-wrap:anywhere}
+@media(max-width:540px){.cards{grid-template-columns:1fr}table{font-size:.86rem}td,th{padding:.15rem}text{font-size:21px}}
+</style>
+{% set runs = report.runs %}
+{% set config = runs[0].config %}
+{% set colors = ['#72e4ca','#ffb886'] %}
+<header><small>VV-GPT &nbsp; / &nbsp; NANO COMPARISON</small>
+<h1>Two decoders, one test slice</h1>
+<p>{{ config.steps }} updates each · seed {{ config.seed }} · {{ runs[0].summary.device }} · {{ report.platform }} {{ report.machine }} · PyTorch {{ report.torch }}</p></header>
+<section>
+<div class="cards">
+{% for run in runs %}
+<article style="color:{{ colors[loop.index0] }}">
+<h2>{{ run.summary.architecture|title }}</h2>
+<b>{{ '%.4f'|format(run.summary.test.bits_per_byte) }}</b>test bits per byte
+<p>{{ '{:,}'.format(run.summary.parameters) }} parameters<br>Best validation at step {{ run.summary.best_step }}</p>
+</article>
+{% endfor %}
+</div>
+<p>Lower is better on these {{ runs[0].summary.test.bytes }} bytes. The models have different parameter counts. A single seed does not establish a general winner or measure coherence.</p>
+</section>
+<section><h2>Loss per token</h2>
+<p>Solid lines show validation. Dashed lines show training. Each point is a recorded evaluation.</p>
+<svg viewBox="0 0 760 290" role="img" aria-label="Loss against update step. Exact values are in the table below.">
+{% for i in range(5) %}
+<path stroke="#39414c" d="M72 {{ 22+i*55 }}H728"/>
+<text x="0" y="{{ 28+i*55 }}">{{ '%.3f'|format(high-i*(high-low)/4) }}</text>
+{% endfor %}
+{% for row in runs[0].curve %}
+<text text-anchor="middle" x="{{ 72+656*(row.step-1)/(config.steps-1) }}" y="274">{{ row.step }}</text>
+{% endfor %}
+{% for run in runs %}
+{% set color = colors[loop.index0] %}
+{% for key in ['train','val'] %}
+<polyline fill="none" stroke="{{ color }}" stroke-width="3" {% if key=='train' %}stroke-dasharray="6 5"{% endif %}
+points="{% for row in run.curve %}{{ 72+656*(row.step-1)/(config.steps-1) }},{{ 22+220*(high-row[key])/(high-low) }} {% endfor %}"/>
+{% endfor %}
+{% endfor %}
+</svg>
+<details><summary>Inspect each evaluation</summary>
+<table><thead><tr><th>Step</th><th colspan="2">Classic</th><th colspan="2">Revised</th></tr>
+<tr><th></th><th>Train</th><th>Val</th><th>Train</th><th>Val</th></tr></thead>
+<tbody>{% for row in runs[0].curve %}{% set i = loop.index0 %}
+<tr><th>{{ row.step }}</th>{% for run in runs %}<td>{{ '%.4f'|format(run.curve[i].train) }}</td><td>{{ '%.4f'|format(run.curve[i].val) }}</td>{% endfor %}</tr>
+{% endfor %}</tbody></table></details>
+</section>
+<details><summary>Full JSON including configuration and fingerprints</summary><pre>{{ report|tojson(indent=2) }}</pre></details>
+</html>

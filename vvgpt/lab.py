@@ -63,7 +63,7 @@ def dataset_splits(store, did):
     return {'train': text[:first], 'validation': text[first:second], 'test': text[second:]}
 
 
-def add_partitioned_dataset(store, name, splits, provenance):
+def add_partitioned_dataset(store, name, splits, provenance, *, compact=False):
     """Internal research import: preserve independently defined partitions verbatim."""
     did = uid()
     text = ''.join(splits[key] for key in ('train','validation','test'))
@@ -75,7 +75,9 @@ def add_partitioned_dataset(store, name, splits, provenance):
     prefix.with_suffix('.splits.json').write_text(json.dumps(manifest,indent=2))
     prefix.with_suffix('.json').write_text(json.dumps({'format':'text','split':'explicit','provenance':provenance,
         'warnings':['Research partitions are fixed in the source manifest.'],'prepared_sha256':fingerprint(text)}))
-    store.execute('INSERT INTO datasets VALUES(?,?,?,?,?,?)',(did,name,len(tokenize(text)),len(text),fingerprint(text),time.time()))
+    # A temporary compact experiment must work without the GPT-2 vocabulary cache.
+    tokens = dataset_codec(store, did, 'compact')[0].encode(text) if compact else tokenize(text)
+    store.execute('INSERT INTO datasets VALUES(?,?,?,?,?,?)',(did,name,len(tokens),len(text),fingerprint(text),time.time()))
     return did
 
 
@@ -172,7 +174,7 @@ def spawn(store, rid):
     store.execute('UPDATE runs SET pid=? WHERE id=?', (proc.pid, rid))
 
 
-def start_run(store, payload):
+def start_run(store, payload, *, runner=None):
     name = str(payload.get('name', 'Untitled experiment')).strip()[:80]
     if not name:
         raise ValueError('Give the experiment a name.')
@@ -195,7 +197,7 @@ def start_run(store, payload):
             checkpoint=load_checkpoint(path)
             atomic_save({'config':config['initial_config'],'model':checkpoint['model'],
                          'codec':checkpoint.get('codec',{'kind':'gpt2'})},folder/'initial.pt')
-        spawn(store, rid)
+        (runner or spawn)(store, rid)
     except Exception as exc:
         store.execute("UPDATE runs SET status='failed',error=? WHERE id=?", (str(exc), rid))
         raise

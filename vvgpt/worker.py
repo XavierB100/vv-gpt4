@@ -48,7 +48,7 @@ def evaluate(model,data,config,device):
     return sum(losses)/len(losses)
 
 
-def work(root,rid):
+def work(root,rid, *, device=None):
     store=Store(root)
     folder=store.root/'runs'/rid
     run=store.rows('SELECT * FROM runs WHERE id=?',(rid,))[0]
@@ -58,7 +58,8 @@ def work(root,rid):
         raise ValueError('Dataset changed since this run was created.')
     torch.manual_seed(config['seed'])
     torch.set_num_threads(4)
-    device='mps' if torch.backends.mps.is_available() else ('cuda' if torch.cuda.is_available() else 'cpu')
+    if device is None:
+        device='mps' if torch.backends.mps.is_available() else ('cuda' if torch.cuda.is_available() else 'cpu')
     initial = torch.load(folder/'initial.pt',map_location='cpu',weights_only=True) if config.get('initial_model') else None
     if config.get('pipeline',0)>=5:
         if initial:

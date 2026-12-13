@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "python": "3.11.15",
+  "torch": "2.8.0",
+  "tokenizers": "0.22.1",
+  "platform": "Darwin",
+  "machine": "arm64",
+  "runs": [
+    {
+      "config": {
+        "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+        "size": "nano",
+        "seed": 42,
+        "pipeline": 6,
+        "tokenizer": "compact",
+        "architecture": "classic",
+        "unlikelihood": 0.0,
+        "steps": 25,
+        "context": 64,
+        "batch": 2,
+        "eval_every": 5,
+        "patience": 100,
+        "accumulation": 1,
+        "lr": 0.0003,
+        "dropout": 0.0,
+        "codec_sha256": "faf5644775f3e40e7abf2019ae53d275b1f53bdaa4107966e39c0822801f1279",
+        "split_sha256": "b92677041aa95d69216a63f50cde97426c1a5321ec50cc5391fa772dd4d44423",
+        "split_label": "Explicit research partitions"
+      },
+      "summary": {
+        "parameters": 1351440,
+        "vocab_size": 4096,
+        "tokenizer": "compact",
+        "train_tokens": 272117,
+        "validation_tokens": 36227,
+        "test_chars": 111538,
+        "device": "cpu",
+        "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+        "split": "Explicit research partitions",
+        "architecture": "classic",
+        "initial_model": null,
+        "unlikelihood": 0.0,
+        "step": 25,
+        "elapsed": 0.7283795410767198,
+        "training_seconds": 0.24745958345010877,
+        "steady_training_seconds": 0.12479408271610737,
+        "steady_steps": 15,
+        "steady_ms_per_step": 8.319605514407158,
+        "tokens_per_second": 12931.404617211618,
+        "best_loss": 7.584060072898865,
+        "best_step": 25,
+        "test": {
+          "bits_per_byte": 3.872310397102685,
+          "loss": 7.63336234341895,
+          "tokens": 2813,
+          "bytes": 8000,
+          "chars": 8000,
+          "context_tokens": 64,
+          "text_sha256": "32671005d40755be6ec42a60664ce166e5da54d4c291e302fc820dd3ee9248b4"
+        }
+      },
+      "curve": [
+        {
+          "step": 1,
+          "train": 8.221041679382324,
+          "val": 8.245490074157715,
+          "lr": 0.00015
+        },
+        {
+          "step": 5,
+          "train": 7.903746008872986,
+          "val": 7.936064004898071,
+          "lr": 0.0002949938337919529
+        },
+        {
+          "step": 10,
+          "train": 7.759622097015381,
+          "val": 7.785167217254639,
+          "lr": 0.00024285184348550704
+        },
+        {
+          "step": 15,
+          "train": 7.652224659919739,
+          "val": 7.673922300338745,
+          "lr": 0.00015578727419576942
+        },
+        {
+          "step": 20,
+          "train": 7.590483665466309,
+          "val": 7.6110557317733765,
+          "lr": 7.28553256654817e-05
+        },
+        {
+          "step": 25,
+          "train": 7.563995718955994,
+          "val": 7.584060072898865,
+          "lr": 3.125739728509535e-05
+        }
+      ]
+    },
+    {
+      "config": {
+        "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+        "size": "nano",
+        "seed": 42,
+        "pipeline": 6,
+        "tokenizer": "compact",
+        "architecture": "revised",
+        "unlikelihood": 0.0,
+        "steps": 25,
+        "context": 64,
+        "batch": 2,
+        "eval_every": 5,
+        "patience": 100,
+        "accumulation": 1,
+        "lr": 0.0003,
+        "dropout": 0.0,
+        "codec_sha256": "faf5644775f3e40e7abf2019ae53d275b1f53bdaa4107966e39c0822801f1279",
+        "split_sha256": "b92677041aa95d69216a63f50cde97426c1a5321ec50cc5391fa772dd4d44423",
+        "split_label": "Explicit research partitions"
+      },
+      "summary": {
+        "parameters": 1337328,
+        "vocab_size": 4096,
+        "tokenizer": "compact",
+        "train_tokens": 272117,
+        "validation_tokens": 36227,
+        "test_chars": 111538,
+        "device": "cpu",
+        "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+        "split": "Explicit research partitions",
+        "architecture": "revised",
+        "initial_model": null,
+        "unlikelihood": 0.0,
+        "step": 25,
+        "elapsed": 0.7366387909278274,
+        "training_seconds": 0.23863787367008626,
+        "steady_training_seconds": 0.14097125083208084,
+        "steady_steps": 15,
+        "steady_ms_per_step": 9.39808338880539,
+        "tokens_per_second": 13409.438957807502,
+        "best_loss": 7.651120662689209,
+        "best_step": 25,
+        "test": {
+          "bits_per_byte": 3.882477963954483,
+          "loss": 7.6534053446176085,
+          "tokens": 2813,
+          "bytes": 8000,
+          "chars": 8000,
+          "context_tokens": 64,
+          "text_sha256": "32671005d40755be6ec42a60664ce166e5da54d4c291e302fc820dd3ee9248b4"
+        }
+      },
+      "curve": [
+        {
+          "step": 1,
+          "train": 8.231744050979614,
+          "val": 8.236467123031616,
+          "lr": 0.00015
+        },
+        {
+          "step": 5,
+          "train": 7.953992247581482,
+          "val": 7.999657392501831,
+          "lr": 0.0002949938337919529
+        },
+        {
+          "step": 10,
+          "train": 7.767377853393555,
+          "val": 7.834959268569946,
+          "lr": 0.00024285184348550704
+        },
+        {
+          "step": 15,
+          "train": 7.666591048240662,
+          "val": 7.733861684799194,
+          "lr": 0.00015578727419576942
+        },
+        {
+          "step": 20,
+          "train": 7.609947681427002,
+          "val": 7.677046775817871,
+          "lr": 7.28553256654817e-05
+        },
+        {
+          "step": 25,
+          "train": 7.585498571395874,
+          "val": 7.651120662689209,
+          "lr": 3.125739728509535e-05
+        }
+      ]
+    }
+  ],
+  "revised_minus_classic_bpb": 0.010167566851797982
+}
